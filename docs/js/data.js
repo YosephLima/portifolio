@@ -6,8 +6,8 @@
 
 export const apresentacao = {
     titulo: 'Olá - sou Yoseph Levi',
-    texto_negrito: 'Desenvolvedor de Software focado em criar aplicações web que automatizam e organizam processos nos mais variados setores',
-    texto_completo: 'Sou um Desenvolvedor de Software focado em criar aplicações web que automatizam e organizam processos nos mais variados setores. Meu Fascínio pela Tecnologia (Principalmente na Computação) tem me levado a entender cada vez mais as camadas mais profundas do funcionamento das tecnologias atuais.',
+    texto_negrito: 'Desenvolvedor Full Stack focado em criar aplicações web que automatizam e organizam processos nos mais variados setores',
+    texto_completo: 'Sou um Desenvolvedor Full Stack focado em criar aplicações web que automatizam e organizam processos nos mais variados setores. Meu Fascínio pela Tecnologia (Principalmente na Computação) tem me levado a entender cada vez mais as camadas mais profundas do funcionamento das tecnologias atuais.',
 };
 
 export const formacao = [
@@ -112,7 +112,9 @@ export const projetos = [
         titulo: 'My Personal Accounting',
         finalizado: false,
         img: './img/contabilidade.png',
-        descricao: 'Aplicação completa para gestão de finanças pessoais, com controle de despesas e receitas. Sendo um projeto pessoal, <b>sou o único Desenvolvedor (Full-Stack)</b>, criando o layout, modelando o banco de dados e estruturando o Front e Back-End. Atualmente será de uso interno, mas planejo moldá-lo para um projeto público.',
+        descricao: 'Aplicação completa para gestão de finanças pessoais, com controle de despesas e receitas. Atualmente será de uso interno, mas planejo moldá-lo para um projeto público.',
+        participacao: 'Sendo um projeto pessoal, <b>sou o único Desenvolvedor (Full-Stack)</b>, criando o layout, modelando o banco de dados e estruturando o Front e Back-End.',
+        soft_skills: null,
         link: null,
         tecnologias: ['React.js', 'Vite.js', 'TypeScript', 'PHP', 'MySQL', 'Docker'],
     },
@@ -120,17 +122,31 @@ export const projetos = [
         titulo: 'Planeja SJC',
         finalizado: true,
         img: './img/PlanejaSJC.png',
-        descricao: 'Plataforma de Gráficos interativos sobre os dados do Censo 2022 do município de São José dos Campos. Desenvolvido como Projeto Integrador na FATEC SJC, <b>tive minha participação como Product Owner & Back-End Developer</b>, responsável por, principalmente, estruturar a disposição dos gráficos.',
+        descricao: 'Plataforma de Gráficos interativos sobre os dados do Censo 2022 do município de São José dos Campos. Desenvolvido como Projeto Integrador na FATEC SJC.',
+        participacao: 'Tive minha participação como <b>Product Owner & Back-End Developer</b>, responsável por, principalmente, estruturar a disposição dos gráficos.',
+        soft_skills: null,
         link: 'https://github.com/OmniDevsOficial/API-Censo-2022',
-        tecnologias: ['HTML', 'CSS', 'MySQL', 'AWS', 'Python', 'Flask'],
+        tecnologias: ['HTML', 'CSS', 'MySQL', 'AWS', 'Python', 'Flask', 'Pandas', 'Plotly', 'JavaScript', 'Bootstrap', 'Tailwind CSS'],
     },
     {
         titulo: 'Plataforma Normativa Aeronáutica',
         finalizado: true,
         img: './img/akaer.png',
-        descricao: 'Sendo <b>um desafio proposto pela Akaer (em parceria com a FATEC)</b>, é uma Plataforma web estruturada para centralizar, organizar e correlacionar requisitos normativos, visando transformar um processo manual e descentralizado em uma fonte de dados organizada, facilitando buscas e evitando uso de versões obsoletas. Desenvolvido como Projeto Integrador na FATEC SJC, <b>tive minha participação como Front-End Developer</b>, atuando na criação de componentes/páginas, como o formulário de cadastro de normas, e em diversas integrações de páginas com o backend.',
+        descricao: 'Sendo <b>um desafio proposto pela Akaer (em parceria com a FATEC)</b>, é uma Plataforma web estruturada para centralizar, organizar e correlacionar requisitos normativos, visando transformar um processo manual e descentralizado em uma fonte de dados organizada, facilitando buscas e evitando uso de versões obsoletas. Desenvolvido como Projeto Integrador na FATEC SJC.',
+        participacao: 'Tive minha participação como <b>Front-End Developer</b>, atuando na criação de componentes/páginas, como o formulário de cadastro de normas, e em diversas integrações de páginas com o backend.',
+        soft_skills: null,
         link: 'https://github.com/OmniDevsOficial/API-Akaer',
-        tecnologias: ['React.js', 'Vite.js', 'TypeScript', 'Node.js', 'Express', 'PrismaORM', 'MySQL'],
+        tecnologias: ['React.js', 'Vite.js', 'TypeScript', 'Node.js', 'Express', 'PrismaORM', 'MySQL', 'Tailwind CSS', 'shadcn/ui', 'Axios', 'JWT', 'Multer', 'Docker'],
+    },
+    {
+        titulo: 'Controle de Motoristas Agregados',
+        finalizado: true,
+        img: './img/newelog.png',
+        descricao: '<b>É um Projeto-desafio proposto pela Newelog (em parceria com a FATEC)</b>, sendo uma plataforma web para gestão de motoristas agregados, centralizando viagens, disponibilidade e rentabilidade das operações em uma única visão, a partir da importação das planilhas de manifestos da empresa. Desenvolvido como Projeto Integrador na FATEC SJC.',
+        participacao: 'Tive minha participação como <b>Full-Stack Developer</b>, atuando principalmente em:\n- <b>Importação e validação de dados:</b> importação de planilhas de manifestos com mapeamento de colunas, validação célula a célula e relatório de erros paginado.\n- <b>Regras de rentabilidade:</b> cálculo de receita, custo e margem por viagem, motorista e tipo de veículo, com visões diferentes para gestor e operador.\n- <b>Tratamento de erros entre serviços:</b> respostas de erro padronizadas no API Gateway e nos microsserviços, com código de rastreio para facilitar o debug.\n- <b>Containerização com Docker:</b> um Dockerfile por microsserviço e orquestração com Docker Compose.',
+        soft_skills: '<b>Proatividade:</b> No Início do desenvolvimento, endereçei as principais questões envolvendo o estado atual e forma de tratamento dos dados das planilhas ao Product Owner, para que, com as questões resolvidas (ou pelo menos conhecidas), o desenvolvimento a partir dali fosse baseado em menos incertezas.\n<br/><b>Comunicação:</b> Mesmo com várias discordâncias durante as reuniões em relação à implementação de certas funcionalidades e ao rumo do projeto em si, com a devida ênfase para com a dor do cliente e o valor do produto, a equipe como um todo compreendeu o que deve ser priorizado e então chegamos em um acordo.',
+        link: 'https://github.com/FATCK06/ProjectAPI_ThirdSemester',
+        tecnologias: ['React.js', 'Vite.js', 'TypeScript', 'Java', 'Spring Boot', 'PostgreSQL', 'Docker', 'Axios', 'Spring Security', 'Supabase', 'Maven'],
     },
 ];
 

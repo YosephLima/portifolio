@@ -2,6 +2,9 @@ import { statusComponent } from './utils.js';
 import { store } from './api.js';
 import { isAdmin } from './auth.js';
 
+// Cargo destacado em azul dentro do texto da apresentação
+const CARGO_DESTAQUE = 'Desenvolvedor Full Stack';
+
 const CATEGORIA_ICONS = {
     'Front-End': 'bi bi-code-slash',
     'Back-End': 'bi bi-server',
@@ -17,6 +20,7 @@ export function renderApresentacao() {
     if (texto_negrito && texto_completo.includes(texto_negrito)) {
         textoRenderizado = textoRenderizado.replace(texto_negrito, `<b>${texto_negrito}</b>`);
     }
+    textoRenderizado = textoRenderizado.replace(CARGO_DESTAQUE, `<span class="destaque-cargo">${CARGO_DESTAQUE}</span>`);
 
     container.innerHTML = `
         <div class="card p-6" style="position: relative;">
@@ -105,58 +109,137 @@ export function renderHabilidades() {
     `).join('');
 }
 
+const BADGE_COLORS = [
+    'bg-blue-500', 'bg-green-500', 'bg-red-500',
+    'bg-purple-500', 'bg-pink-500', 'bg-indigo-500',
+    'bg-teal-500', 'bg-orange-500', 'bg-cyan-500'
+];
+
+// Cores sorteadas por projeto, reaproveitadas no modal de detalhes para o card e o modal baterem
+let coresProjetos = [];
+
+function statusProjeto(projeto) {
+    return projeto.finalizado
+        ? statusComponent('Concluído', 'green')
+        : statusComponent('Em Desenvolvimento', 'yellow');
+}
+
+function badgesTecnologias(tecnologias, cores) {
+    return tecnologias.map((tech, i) => `
+        <span class="badge ${cores[i % cores.length]} text-white border-0">${tech}</span>
+    `).join('');
+}
+
+// No card aparecem no máximo LIMITE_TECS_CARD chips; passando disso, o último vira "+N" e a lista completa fica no modal
+const LIMITE_TECS_CARD = 6;
+
+function badgesTecnologiasCard(tecnologias, cores, index) {
+    if (tecnologias.length <= LIMITE_TECS_CARD) return badgesTecnologias(tecnologias, cores);
+
+    const visiveis = tecnologias.slice(0, LIMITE_TECS_CARD - 1);
+    const ocultas = tecnologias.slice(LIMITE_TECS_CARD - 1);
+    return `
+        ${badgesTecnologias(visiveis, cores)}
+        <button type="button" class="badge badge-mais-tecs" onclick="window.abrirDetalhesProjeto(${index})"
+                title="${ocultas.join(', ')}" aria-label="Ver mais ${ocultas.length} tecnologias">
+            +${ocultas.length}
+        </button>
+    `;
+}
+
 export function renderProjetos() {
     const containerProjetos = document.getElementById('projetos-container');
     if (!containerProjetos) return;
 
-    const badgeColors = [
-        'bg-blue-500', 'bg-green-500', 'bg-red-500', 
-        'bg-purple-500', 'bg-pink-500', 'bg-indigo-500', 
-        'bg-teal-500', 'bg-orange-500', 'bg-cyan-500'
-    ];
+    coresProjetos = store.projetos.map(() => [...BADGE_COLORS].sort(() => 0.5 - Math.random()));
 
-    containerProjetos.innerHTML = store.projetos.map((projeto, index) => {
-        const statusText = projeto.finalizado ? 'Concluído' : 'Em Desenvolvimento';
-        const statusColor = projeto.finalizado ? 'green' : 'yellow';
-
-        // Embaralha as cores para este projeto específico
-        const projectColors = [...badgeColors].sort(() => 0.5 - Math.random());
-
-        return `
+    containerProjetos.innerHTML = store.projetos.map((projeto, index) => `
         <div class="col-md-6">
             <div class="card h-100">
                 <button class="admin-edit-icon habilidades-edit-btn ${isAdmin ? '' : 'd-none'}" onclick="window.abrirEdicao('projeto', ${index})" title="Editar Projeto">
                     <i class="bi bi-pencil"></i>
                 </button>
-                <div class="card-body flex flex-col"> 
-                    <h5 class="text-xl font-semibold mb-3 text-center"> 
-                        ${projeto.titulo} 
-                        ${statusComponent(statusText, statusColor)}
+                <div class="card-body flex flex-col">
+                    <h5 class="text-xl font-semibold mb-3 text-center">
+                        ${projeto.titulo}
+                        ${statusProjeto(projeto)}
                     </h5>
-                    
+
                     <img src="${projeto.img}" alt="${projeto.titulo}" class="w-full h-64 object-cover rounded mb-4">
 
-                    <p class="mb-3 flex-grow">${projeto.descricao}</p> 
-                    <p class="mb-2 font-semibold text-center mt-auto">Tecnologias:</p> 
-                    <div class="flex flex-wrap gap-2 mb-4 items-center justify-center">
-                        ${projeto.tecnologias.map((tech, i) => `
-                            <span class="badge ${projectColors[i % projectColors.length]} text-white border-0">${tech}</span>
-                        `).join('')}
+                    <p class="mb-3 flex-grow line-clamp-3">${projeto.descricao}</p>
+                    <div class="flex flex-wrap gap-2 mb-4 items-center justify-center mt-auto">
+                        ${badgesTecnologiasCard(projeto.tecnologias, coresProjetos[index], index)}
                     </div>
 
-                    <div class="text-center mt-3">
-                        <a ${projeto.link ? `href="${projeto.link}" target="_blank"` : ''} 
-                           style="text-decoration: none;"
-                           class="${projeto.link ? '' : 'cursor-pointer'} inline-block px-8 py-2.5 bg-blue-500 hover:bg-blue-400 text-white rounded-lg font-semibold border-2 border-blue-400 shadow-md hover:-translate-y-0.5 hover:shadow-lg transition-all duration-300">
-                           Acessar
-                        </a>
+                    <div class="text-center mt-2">
+                        <button type="button" onclick="window.abrirDetalhesProjeto(${index})"
+                           class="btn-ver-detalhes cursor-pointer inline-block px-8 py-2.5 bg-blue-500 hover:bg-blue-400 text-white rounded-lg font-semibold border-2 border-blue-400 shadow-md hover:-translate-y-0.5 hover:shadow-lg transition-all duration-300">
+                           Ver detalhes <i class="bi bi-arrow-right ms-1"></i>
+                        </button>
                     </div>
                 </div>
             </div>
         </div>
-        `;
-    }).join('');
+    `).join('');
 }
+
+// Linhas que começam com "- " viram itens de lista; o resto do texto (com <b>, <br/> etc.) passa como está
+function textoComListas(texto) {
+    const saida = [];
+    let itens = [];
+    const fecharLista = () => {
+        if (itens.length) saida.push(`<ul>${itens.map(i => `<li>${i}</li>`).join('')}</ul>`);
+        itens = [];
+    };
+    for (const linha of texto.split('\n')) {
+        const item = linha.match(/^\s*-\s+(.*)$/);
+        if (item) {
+            itens.push(item[1]);
+        } else {
+            fecharLista();
+            if (linha.trim()) saida.push(`<p>${linha}</p>`);
+        }
+    }
+    fecharLista();
+    return saida.join('');
+}
+
+window.abrirDetalhesProjeto = function(index) {
+    const projeto = store.projetos[index];
+    if (!projeto) return;
+
+    const secao = (icone, titulo, texto) => texto ? `
+        <section class="projeto-secao">
+            <h6 class="projeto-secao-titulo"><i class="bi ${icone} me-2"></i>${titulo}</h6>
+            <div class="projeto-secao-texto">${textoComListas(texto)}</div>
+        </section>
+    ` : '';
+
+    document.getElementById('projeto-detalhes-titulo').innerHTML = `${projeto.titulo} ${statusProjeto(projeto)}`;
+
+    document.getElementById('projeto-detalhes-corpo').innerHTML = `
+        <img src="${projeto.img}" alt="${projeto.titulo}" class="projeto-detalhes-img mb-4">
+        ${secao('bi-card-text', 'Descrição', projeto.descricao)}
+        <section class="projeto-secao">
+            <h6 class="projeto-secao-titulo"><i class="bi bi-cpu me-2"></i>Tecnologias</h6>
+            <div class="flex flex-wrap gap-2">
+                ${badgesTecnologias(projeto.tecnologias, coresProjetos[index] || BADGE_COLORS)}
+            </div>
+        </section>
+        ${secao('bi-person-workspace', 'Minha Participação', projeto.participacao)}
+        ${secao('bi-people', 'Soft-Skills Desenvolvidas', projeto.soft_skills)}
+    `;
+
+    document.getElementById('projeto-detalhes-rodape').innerHTML = projeto.link
+        ? `<a href="${projeto.link}" target="_blank" rel="noopener noreferrer" style="text-decoration: none;"
+              class="inline-block px-8 py-2.5 bg-blue-500 hover:bg-blue-400 text-white rounded-lg font-semibold border-2 border-blue-400 shadow-md hover:-translate-y-0.5 hover:shadow-lg transition-all duration-300">
+              Acessar <i class="bi bi-box-arrow-up-right ms-1"></i>
+           </a>`
+        : `<span class="form-hint"><i class="bi bi-lock me-1"></i>Repositório não disponível publicamente</span>`;
+
+    bootstrap.Modal.getOrCreateInstance(document.getElementById('projeto-detalhes-modal')).show();
+};
 
 export function renderCertificacoes() {
     const containerCertificacoes = document.getElementById('certificacoes-container');

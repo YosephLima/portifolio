@@ -9,6 +9,18 @@ function parsePeriodo(periodoStr) {
 // IDs dos registros sendo editados no momento
 const editingIds = {};
 
+// Mostra a imagem digitada no campo, para conferir antes de salvar
+function atualizarPreview(previewId, url) {
+    const preview = document.getElementById(previewId);
+    if (!preview) return;
+    preview.classList.toggle('d-none', !url);
+    if (url) preview.src = url;
+}
+
+function ligarPreview(inputId, previewId) {
+    document.getElementById(inputId)?.addEventListener('input', (e) => atualizarPreview(previewId, e.target.value.trim()));
+}
+
 export function initAdmin() {
     // ----------------------------------------------------
     // HABILIDADES
@@ -148,6 +160,7 @@ export function initAdmin() {
             if (projetosFeedback) projetosFeedback.innerHTML = '';
             projetosModal.show();
         });
+        ligarPreview('proj-img', 'proj-img-preview');
 
         if (projetosForm) {
             projetosForm.addEventListener('submit', async (event) => {
@@ -156,6 +169,8 @@ export function initAdmin() {
                 const finalizado = document.getElementById('proj-finalizado')?.checked || false;
                 const img = document.getElementById('proj-img')?.value.trim();
                 const descricao = document.getElementById('proj-descricao')?.value.trim();
+                const participacao = document.getElementById('proj-participacao')?.value.trim() || null;
+                const soft_skills = document.getElementById('proj-soft-skills')?.value.trim() || null;
                 const link = document.getElementById('proj-link')?.value.trim() || null;
                 const techStr = document.getElementById('proj-tecnologias')?.value.trim() || '';
 
@@ -166,9 +181,10 @@ export function initAdmin() {
 
                 const tecnologias = techStr.split(',').map(t => t.trim()).filter(Boolean);
                 try {
-                    await createProjeto({ titulo, finalizado, img, descricao, link, tecnologias });
+                    await createProjeto({ titulo, finalizado, img, descricao, participacao, soft_skills, link, tecnologias });
                     renderProjetos();
                     projetosForm.reset();
+                    atualizarPreview('proj-img-preview', '');
                     projetosFeedback.innerHTML = '<div class="alert alert-success py-2 mb-0">Adicionado com sucesso!</div>';
                 } catch {
                     projetosFeedback.innerHTML = '<div class="alert alert-danger py-2 mb-0">Erro ao salvar. Tente novamente.</div>';
@@ -337,6 +353,7 @@ export function initAdmin() {
     // PROJETOS
     const projetosEditForm = document.getElementById('projetos-edit-form');
     if (projetosEditForm) {
+        ligarPreview('projetos-edit-img', 'projetos-edit-img-preview');
         projetosEditForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             const id = editingIds.projeto;
@@ -345,10 +362,12 @@ export function initAdmin() {
             const finalizado = document.getElementById('projetos-edit-finalizado')?.checked || false;
             const img = document.getElementById('projetos-edit-img').value.trim();
             const descricao = document.getElementById('projetos-edit-descricao').value.trim();
+            const participacao = document.getElementById('projetos-edit-participacao').value.trim() || null;
+            const soft_skills = document.getElementById('projetos-edit-soft-skills').value.trim() || null;
             const link = document.getElementById('projetos-edit-link').value.trim() || null;
             const tecnologias = techStr.split(',').map(t => t.trim()).filter(Boolean);
             try {
-                await updateProjeto(id, { titulo, finalizado, img, descricao, link, tecnologias });
+                await updateProjeto(id, { titulo, finalizado, img, descricao, participacao, soft_skills, link, tecnologias });
                 renderProjetos();
                 bootstrap.Modal.getInstance(document.getElementById('projetos-edit-modal')).hide();
             } catch {
@@ -447,7 +466,10 @@ window.abrirEdicao = function(tipo, i, j) {
         if (document.getElementById('projetos-edit-finalizado'))
             document.getElementById('projetos-edit-finalizado').checked = item.finalizado;
         document.getElementById('projetos-edit-img').value = item.img;
+        atualizarPreview('projetos-edit-img-preview', item.img);
         document.getElementById('projetos-edit-descricao').value = item.descricao;
+        document.getElementById('projetos-edit-participacao').value = item.participacao || '';
+        document.getElementById('projetos-edit-soft-skills').value = item.soft_skills || '';
         document.getElementById('projetos-edit-link').value = item.link || '';
         document.getElementById('projetos-edit-tecnologias').value = Array.isArray(item.tecnologias) ? item.tecnologias.join(', ') : item.tecnologias;
         new bootstrap.Modal(document.getElementById('projetos-edit-modal')).show();

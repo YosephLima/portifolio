@@ -21,11 +21,19 @@
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top border-bottom"
         style="background: linear-gradient(90deg, #0d2137 0%, #1a3a5c 100%); border-color: #2e5a8f !important;">
         <div class="container">
-            <h3 id="admin-login-trigger" class="fw-bold my-auto cursor-pointer" title="Acesso Admin">Yoseph Levi</h3>
-            <a style="text-decoration: none;"
-                class="cursor-pointer px-8 py-2.5 bg-blue-500 hover:bg-blue-400 text-white rounded-3xl font-semibold border-2 border-blue-400 shadow-md hover:-translate-y-0.5 hover:shadow-lg transition-all duration-300">
-                Currículo <i class="bi bi-download ml-1"></i>
-            </a>
+            <div class="d-flex flex-column my-auto">
+                <h3 id="admin-login-trigger" class="fw-bold mb-0 cursor-pointer" title="Acesso Admin">Yoseph Levi</h3>
+                <span class="navbar-subtitle">Full Stack Developer</span>
+            </div>
+            <div class="curriculo-wrapper">
+                <button id="curriculo-btn" type="button"
+                    class="cursor-pointer px-8 py-2.5 bg-blue-500 hover:bg-blue-400 text-white rounded-3xl font-semibold border-2 border-blue-400 shadow-md hover:-translate-y-0.5 hover:shadow-lg transition-all duration-300">
+                    Currículo <i class="bi bi-download ml-1"></i>
+                </button>
+                <span id="curriculo-aviso" class="curriculo-aviso" role="status" aria-live="polite">
+                    <i class="bi bi-x-circle me-1"></i>Currículo ainda não disponível
+                </span>
+            </div>
         </div>
     </nav>
 
@@ -73,7 +81,7 @@
         </section>
 
         <div class="modal fade" id="login-modal" tabindex="-1" aria-labelledby="login-modal-label" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
                 <div class="modal-content custom-modal-content">
                     <div class="modal-header border-bottom">
                         <h5 class="modal-title" id="login-modal-label">
@@ -96,7 +104,7 @@
         </div>
 
         <div class="modal fade" id="habilidade-modal" tabindex="-1" aria-labelledby="habilidade-modal-label" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
                 <div class="modal-content custom-modal-content">
                     <div class="modal-header border-bottom">
                         <h5 class="modal-title" id="habilidade-modal-label">
@@ -132,7 +140,7 @@
         </div>
 
         <div class="modal fade" id="formacao-modal" tabindex="-1" aria-labelledby="formacao-modal-label" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
                 <div class="modal-content custom-modal-content">
                     <div class="modal-header border-bottom">
                         <h5 class="modal-title" id="formacao-modal-label">
@@ -169,7 +177,7 @@
         </div>
 
         <div class="modal fade" id="experiencia-modal" tabindex="-1" aria-labelledby="experiencia-modal-label" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
                 <div class="modal-content custom-modal-content">
                     <div class="modal-header border-bottom">
                         <h5 class="modal-title" id="experiencia-modal-label">
@@ -179,42 +187,48 @@
                     </div>
                     <div class="modal-body">
                         <form id="experiencia-form" novalidate>
-                            <div class="mb-3">
-                                <label for="exp-cargo" class="form-label">Cargo</label>
-                                <input id="exp-cargo" type="text" class="form-control" placeholder="Ex: Desenvolvedor Front-end" required>
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="exp-cargo" class="form-label">Cargo</label>
+                                        <input id="exp-cargo" type="text" class="form-control" placeholder="Ex: Desenvolvedor Front-end" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="exp-empresa" class="form-label">Empresa</label>
+                                        <input id="exp-empresa" type="text" class="form-control" placeholder="Ex: Tech Corp" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="exp-periodo" class="form-label">Período</label>
+                                        <input id="exp-periodo" type="text" class="form-control" placeholder="Ex: Jan 2024 - Presente" required>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="exp-atual">
+                                        <label class="form-check-label" for="exp-atual">Trabalho atual?</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="exp-descricao" class="form-label">Descrição</label>
+                                        <textarea id="exp-descricao" class="form-control" rows="5" placeholder="O que você faz/fazia?" required></textarea>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="exp-tecnologias" class="form-label">Tecnologias (separadas por vírgula)</label>
+                                        <input id="exp-tecnologias" type="text" class="form-control" placeholder="Ex: React, Node, CSS" required>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="mb-3">
-                                <label for="exp-empresa" class="form-label">Empresa</label>
-                                <input id="exp-empresa" type="text" class="form-control" placeholder="Ex: Tech Corp" required>
-                            </div>
-                            <div class="mb-3">
-                                <label for="exp-periodo" class="form-label">Período</label>
-                                <input id="exp-periodo" type="text" class="form-control" placeholder="Ex: Jan 2024 - Presente" required>
-                            </div>
-                            <div class="mb-3">
-                                <label for="exp-descricao" class="form-label">Descrição</label>
-                                <textarea id="exp-descricao" class="form-control" rows="2" placeholder="O que você faz/fazia?" required></textarea>
-                            </div>
-                            <div class="mb-3">
-                                <label for="exp-tecnologias" class="form-label">Tecnologias (separadas por vírgula)</label>
-                                <input id="exp-tecnologias" type="text" class="form-control" placeholder="Ex: React, Node, CSS" required>
-                            </div>
-                            <div class="form-check mb-3">
-                                <input class="form-check-input" type="checkbox" id="exp-atual">
-                                <label class="form-check-label" for="exp-atual">
-                                    Trabalho atual?
-                                </label>
-                            </div>
-                            <button type="submit" class="btn btn-primary w-100">Adicionar Experiência</button>
                         </form>
                         <div id="experiencia-feedback" class="mt-3 custom-modal-feedback"></div>
+                    </div>
+                    <div class="modal-footer border-top">
+                        <button type="submit" form="experiencia-form" class="btn btn-primary">Adicionar Experiência</button>
                     </div>
                 </div>
             </div>
         </div>
 
         <div class="modal fade" id="projetos-modal" tabindex="-1" aria-labelledby="projetos-modal-label" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
                 <div class="modal-content custom-modal-content">
                     <div class="modal-header border-bottom">
                         <h5 class="modal-title" id="projetos-modal-label">
@@ -224,42 +238,58 @@
                     </div>
                     <div class="modal-body">
                         <form id="projetos-form" novalidate>
-                            <div class="mb-3">
-                                <label for="proj-nome" class="form-label">Nome do Projeto</label>
-                                <input id="proj-nome" type="text" class="form-control" placeholder="Ex: Meu App" required>
+                            <div class="row g-4">
+                                <div class="col-md-5">
+                                    <div class="mb-3">
+                                        <label for="proj-nome" class="form-label">Nome do Projeto</label>
+                                        <input id="proj-nome" type="text" class="form-control" placeholder="Ex: Meu App" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="proj-img" class="form-label">Link da Imagem</label>
+                                        <input id="proj-img" type="text" class="form-control" placeholder="URL ou caminho local" required>
+                                        <img id="proj-img-preview" class="form-img-preview d-none mt-2" alt="Pré-visualização da imagem">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="proj-link" class="form-label">Link de Acesso (Opcional)</label>
+                                        <input id="proj-link" type="text" class="form-control" placeholder="https://...">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="proj-tecnologias" class="form-label">Tecnologias (separadas por vírgula)</label>
+                                        <input id="proj-tecnologias" type="text" class="form-control" placeholder="Ex: HTML, CSS, React">
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="proj-finalizado">
+                                        <label class="form-check-label" for="proj-finalizado">Projeto concluído?</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-7">
+                                    <div class="mb-3">
+                                        <label for="proj-descricao" class="form-label">Descrição</label>
+                                        <textarea id="proj-descricao" class="form-control" rows="5" placeholder="Sobre o que é o projeto..." required></textarea>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="proj-participacao" class="form-label">Minha Participação (Opcional)</label>
+                                        <textarea id="proj-participacao" class="form-control" rows="5" placeholder="Qual foi o seu papel e o que você fez..."></textarea>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="proj-soft-skills" class="form-label">Soft-Skills Desenvolvidas (Opcional)</label>
+                                        <textarea id="proj-soft-skills" class="form-control" rows="3" placeholder="Ex: Comunicação, trabalho em equipe..."></textarea>
+                                    </div>
+                                    <p class="form-hint mb-0"><i class="bi bi-info-circle me-1"></i>Os textos aceitam &lt;b&gt;negrito&lt;/b&gt;. Linhas começando com "- " viram itens de lista.</p>
+                                </div>
                             </div>
-                            <div class="form-check mb-3">
-                                <input class="form-check-input" type="checkbox" id="proj-finalizado">
-                                <label class="form-check-label" for="proj-finalizado">
-                                    Projeto concluído?
-                                </label>
-                            </div>
-                            <div class="mb-3">
-                                <label for="proj-img" class="form-label">Link da Imagem</label>
-                                <input id="proj-img" type="text" class="form-control" placeholder="URL ou caminho local" required>
-                            </div>
-                            <div class="mb-3">
-                                <label for="proj-descricao" class="form-label">Descrição</label>
-                                <textarea id="proj-descricao" class="form-control" rows="2" placeholder="Resumo do projeto..." required></textarea>
-                            </div>
-                            <div class="mb-3">
-                                <label for="proj-link" class="form-label">Link de Acesso (Opcional)</label>
-                                <input id="proj-link" type="text" class="form-control" placeholder="https://...">
-                            </div>
-                            <div class="mb-3">
-                                <label for="proj-tecnologias" class="form-label">Tecnologias (separadas por vírgula)</label>
-                                <input id="proj-tecnologias" type="text" class="form-control" placeholder="Ex: HTML, CSS, React">
-                            </div>
-                            <button type="submit" class="btn btn-primary w-100">Adicionar Projeto</button>
                         </form>
                         <div id="projetos-feedback" class="mt-3 custom-modal-feedback"></div>
+                    </div>
+                    <div class="modal-footer border-top">
+                        <button type="submit" form="projetos-form" class="btn btn-primary">Adicionar Projeto</button>
                     </div>
                 </div>
             </div>
         </div>
 
         <div class="modal fade" id="certificacoes-modal" tabindex="-1" aria-labelledby="certificacoes-modal-label" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
                 <div class="modal-content custom-modal-content">
                     <div class="modal-header border-bottom">
                         <h5 class="modal-title" id="certificacoes-modal-label">
@@ -351,7 +381,7 @@
 
     <!-- Modal Edição Apresentação -->
     <div class="modal fade" id="apresentacao-edit-modal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
             <div class="modal-content custom-modal-content">
                 <div class="modal-header border-bottom">
                     <h5 class="modal-title"><i class="bi bi-pencil me-2"></i>Editar Apresentação</h5>
@@ -365,7 +395,7 @@
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Texto Completo</label>
-                            <textarea id="apresentacao-edit-texto-completo" class="form-control" rows="4" required></textarea>
+                            <textarea id="apresentacao-edit-texto-completo" class="form-control" rows="7" required></textarea>
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Trecho em Negrito (deve estar dentro do texto completo)</label>
@@ -383,7 +413,7 @@
     <!-- Modais de Edição -->
     <!-- Modal Edição Habilidade -->
     <div class="modal fade" id="habilidade-edit-modal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content custom-modal-content">
                 <div class="modal-header border-bottom">
                     <h5 class="modal-title"><i class="bi bi-pencil me-2"></i>Editar Habilidade</h5>
@@ -414,7 +444,7 @@
 
     <!-- Modal Edição Formação -->
     <div class="modal fade" id="formacao-edit-modal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content custom-modal-content">
                 <div class="modal-header border-bottom">
                     <h5 class="modal-title"><i class="bi bi-pencil me-2"></i>Editar Formação</h5>
@@ -452,7 +482,7 @@
 
     <!-- Modal Edição Experiência -->
     <div class="modal fade" id="experiencia-edit-modal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
             <div class="modal-content custom-modal-content">
                 <div class="modal-header border-bottom">
                     <h5 class="modal-title"><i class="bi bi-pencil me-2"></i>Editar Experiência</h5>
@@ -462,36 +492,42 @@
                     <form id="experiencia-edit-form" novalidate>
                         <input type="hidden" id="experiencia-edit-cat-index">
                         <input type="hidden" id="experiencia-edit-item-index">
-                        <div class="mb-3">
-                            <label class="form-label">Cargo</label>
-                            <input id="experiencia-edit-cargo" type="text" class="form-control" required>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Empresa</label>
-                            <input id="experiencia-edit-empresa" type="text" class="form-control" required>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Período</label>
-                            <input id="experiencia-edit-periodo" type="text" class="form-control" required>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Descrição</label>
-                            <textarea id="experiencia-edit-descricao" class="form-control" rows="2" required></textarea>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Tecnologias</label>
-                            <input id="experiencia-edit-tecnologias" type="text" class="form-control" required>
-                        </div>
-                        <div class="form-check mb-3">
-                            <input class="form-check-input" type="checkbox" id="experiencia-edit-atual">
-                            <label class="form-check-label">Trabalho atual?</label>
-                        </div>
-                        <div class="d-flex justify-content-between mt-4">
-                            <button type="button" id="experiencia-delete-btn" class="btn btn-danger"><i class="bi bi-trash"></i> Excluir</button>
-                            <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="experiencia-edit-cargo" class="form-label">Cargo</label>
+                                    <input id="experiencia-edit-cargo" type="text" class="form-control" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="experiencia-edit-empresa" class="form-label">Empresa</label>
+                                    <input id="experiencia-edit-empresa" type="text" class="form-control" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="experiencia-edit-periodo" class="form-label">Período</label>
+                                    <input id="experiencia-edit-periodo" type="text" class="form-control" required>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="experiencia-edit-atual">
+                                    <label class="form-check-label" for="experiencia-edit-atual">Trabalho atual?</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="experiencia-edit-descricao" class="form-label">Descrição</label>
+                                    <textarea id="experiencia-edit-descricao" class="form-control" rows="5" required></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="experiencia-edit-tecnologias" class="form-label">Tecnologias (separadas por vírgula)</label>
+                                    <input id="experiencia-edit-tecnologias" type="text" class="form-control" required>
+                                </div>
+                            </div>
                         </div>
                     </form>
                     <div id="experiencia-edit-feedback" class="mt-3 custom-modal-feedback"></div>
+                </div>
+                <div class="modal-footer border-top justify-content-between">
+                    <button type="button" id="experiencia-delete-btn" class="btn btn-danger"><i class="bi bi-trash"></i> Excluir</button>
+                    <button type="submit" form="experiencia-edit-form" class="btn btn-primary">Salvar Alterações</button>
                 </div>
             </div>
         </div>
@@ -499,7 +535,7 @@
 
     <!-- Modal Edição Projeto -->
     <div class="modal fade" id="projetos-edit-modal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
             <div class="modal-content custom-modal-content">
                 <div class="modal-header border-bottom">
                     <h5 class="modal-title"><i class="bi bi-pencil me-2"></i>Editar Projeto</h5>
@@ -508,36 +544,52 @@
                 <div class="modal-body">
                     <form id="projetos-edit-form" novalidate>
                         <input type="hidden" id="projetos-edit-index">
-                        <div class="mb-3">
-                            <label class="form-label">Nome do Projeto</label>
-                            <input id="projetos-edit-titulo" type="text" class="form-control" required>
-                        </div>
-                        <div class="form-check mb-3">
-                            <input class="form-check-input" type="checkbox" id="projetos-edit-finalizado">
-                            <label class="form-check-label">Projeto concluído?</label>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Link da Imagem</label>
-                            <input id="projetos-edit-img" type="text" class="form-control" required>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Descrição</label>
-                            <textarea id="projetos-edit-descricao" class="form-control" rows="2" required></textarea>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Link de Acesso (Opcional)</label>
-                            <input id="projetos-edit-link" type="text" class="form-control">
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Tecnologias (separadas por vírgula)</label>
-                            <input id="projetos-edit-tecnologias" type="text" class="form-control">
-                        </div>
-                        <div class="d-flex justify-content-between mt-4">
-                            <button type="button" id="projetos-delete-btn" class="btn btn-danger"><i class="bi bi-trash"></i> Excluir</button>
-                            <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+                        <div class="row g-4">
+                            <div class="col-md-5">
+                                <div class="mb-3">
+                                    <label for="projetos-edit-titulo" class="form-label">Nome do Projeto</label>
+                                    <input id="projetos-edit-titulo" type="text" class="form-control" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="projetos-edit-img" class="form-label">Link da Imagem</label>
+                                    <input id="projetos-edit-img" type="text" class="form-control" required>
+                                    <img id="projetos-edit-img-preview" class="form-img-preview d-none mt-2" alt="Pré-visualização da imagem">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="projetos-edit-link" class="form-label">Link de Acesso (Opcional)</label>
+                                    <input id="projetos-edit-link" type="text" class="form-control">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="projetos-edit-tecnologias" class="form-label">Tecnologias (separadas por vírgula)</label>
+                                    <input id="projetos-edit-tecnologias" type="text" class="form-control">
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="projetos-edit-finalizado">
+                                    <label class="form-check-label" for="projetos-edit-finalizado">Projeto concluído?</label>
+                                </div>
+                            </div>
+                            <div class="col-md-7">
+                                <div class="mb-3">
+                                    <label for="projetos-edit-descricao" class="form-label">Descrição</label>
+                                    <textarea id="projetos-edit-descricao" class="form-control" rows="5" required></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="projetos-edit-participacao" class="form-label">Minha Participação (Opcional)</label>
+                                    <textarea id="projetos-edit-participacao" class="form-control" rows="5"></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="projetos-edit-soft-skills" class="form-label">Soft-Skills Desenvolvidas (Opcional)</label>
+                                    <textarea id="projetos-edit-soft-skills" class="form-control" rows="3"></textarea>
+                                </div>
+                                <p class="form-hint mb-0"><i class="bi bi-info-circle me-1"></i>Os textos aceitam &lt;b&gt;negrito&lt;/b&gt;. Linhas começando com "- " viram itens de lista.</p>
+                            </div>
                         </div>
                     </form>
                     <div id="projetos-edit-feedback" class="mt-3 custom-modal-feedback"></div>
+                </div>
+                <div class="modal-footer border-top justify-content-between">
+                    <button type="button" id="projetos-delete-btn" class="btn btn-danger"><i class="bi bi-trash"></i> Excluir</button>
+                    <button type="submit" form="projetos-edit-form" class="btn btn-primary">Salvar Alterações</button>
                 </div>
             </div>
         </div>
@@ -545,7 +597,7 @@
 
     <!-- Modal Edição Certificação -->
     <div class="modal fade" id="certificacoes-edit-modal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content custom-modal-content">
                 <div class="modal-header border-bottom">
                     <h5 class="modal-title"><i class="bi bi-pencil me-2"></i>Editar Certificação</h5>
@@ -577,6 +629,20 @@
                     </form>
                     <div id="certificacoes-edit-feedback" class="mt-3 custom-modal-feedback"></div>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Detalhes do Projeto (público) -->
+    <div class="modal fade" id="projeto-detalhes-modal" tabindex="-1" aria-labelledby="projeto-detalhes-titulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+            <div class="modal-content custom-modal-content">
+                <div class="modal-header border-bottom">
+                    <h5 class="modal-title" id="projeto-detalhes-titulo"></h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body" id="projeto-detalhes-corpo"></div>
+                <div class="modal-footer border-top" id="projeto-detalhes-rodape"></div>
             </div>
         </div>
     </div>

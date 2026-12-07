@@ -58,8 +58,10 @@ model Projeto {
   id          Int     @id @default(autoincrement())
   titulo      String
   finalizado  Boolean
-  img         String
-  descricao   String  @db.Text
-  tecnologias Json
-  link        String?
+  img          String
+  descricao    String  @db.Text
+  participacao String? @db.Text
+  soft_skills  String? @db.Text
+  tecnologias  Json
+  link         String?
 }

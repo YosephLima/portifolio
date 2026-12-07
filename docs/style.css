@@ -245,3 +245,161 @@ body {
         transform: translateX(-48px);
     }
 }
+/* --- Navbar --- */
+.navbar-subtitle {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #93c5fd;
+    letter-spacing: 0.04em;
+}
+
+/* --- Botão do currículo (sem PDF disponível) --- */
+.curriculo-wrapper {
+    position: relative;
+}
+
+/* O reboot do Bootstrap zera o border-radius de <button> e vence as classes rounded-* do Tailwind (que ficam em @layer) */
+#curriculo-btn {
+    border-radius: 1.5rem;
+}
+
+.btn-ver-detalhes {
+    border-radius: 0.5rem;
+}
+
+.curriculo-aviso {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    white-space: nowrap;
+    padding: 0.4rem 0.75rem;
+    border-radius: 0.5rem;
+    border: 1px solid #f87171;
+    background-color: #2a0f12;
+    color: #fca5a5;
+    font-size: 0.85rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    transform: translate(-50%, -4px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.curriculo-aviso.visivel {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* Em telas pequenas o botão fica colado na borda: o aviso acompanha a largura dele para não vazar */
+@media (max-width: 576px) {
+    .curriculo-aviso {
+        width: 100%;
+        white-space: normal;
+        text-align: center;
+    }
+}
+
+.shake {
+    animation: shake 0.45s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    15%, 55% { transform: translateX(-7px); }
+    35%, 75% { transform: translateX(7px); }
+    90% { transform: translateX(-2px); }
+}
+
+/* --- Modal de detalhes do projeto --- */
+.projeto-detalhes-img {
+    width: 100%;
+    max-height: 340px;
+    object-fit: cover;
+    border-radius: 0.5rem;
+    border: 1px solid #2e5a8f;
+}
+
+.projeto-secao + .projeto-secao {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(46, 90, 143, 0.45);
+}
+
+.projeto-secao-titulo {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #93c5fd;
+    margin-bottom: 0.5rem;
+}
+
+/* --- Formulários dos modais --- */
+.form-img-preview {
+    width: 100%;
+    max-height: 160px;
+    object-fit: cover;
+    border-radius: 0.375rem;
+    border: 1px solid #2e5a8f;
+}
+
+.form-hint {
+    font-size: 0.8rem;
+    color: #9db7d4;
+}
+
+.custom-modal-content textarea.form-control {
+    resize: vertical;
+}
+
+/* As classes border-bottom/border-top do Bootstrap usam a cor de borda padrão (clara): aqui ficam no azul do modal */
+.custom-modal-content .modal-header,
+.custom-modal-content .modal-footer {
+    border-color: #2e5a8f !important;
+}
+
+/* --- Chip "+N" das tecnologias ocultas no card de projeto --- */
+.badge-mais-tecs {
+    background-color: transparent;
+    border: 1px dashed #60a5fa;
+    color: #93c5fd;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.badge-mais-tecs:hover {
+    background-color: rgba(96, 165, 250, 0.2);
+    color: #fff;
+}
+
+/* --- Apresentação --- */
+.destaque-cargo {
+    color: #60a5fa;
+}
+
+/* --- Texto das seções do modal de projeto (parágrafos e listas) --- */
+.projeto-secao-texto p {
+    margin-bottom: 0.5rem;
+}
+
+.projeto-secao-texto p:last-child {
+    margin-bottom: 0;
+}
+
+.projeto-secao-texto ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+    margin: 0.25rem 0 0.5rem;
+}
+
+.projeto-secao-texto ul:last-child {
+    margin-bottom: 0;
+}
+
+.projeto-secao-texto li {
+    margin-bottom: 0.35rem;
+}
+
+.projeto-secao-texto li::marker {
+    color: #60a5fa;
+}

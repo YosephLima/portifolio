@@ -37,6 +37,8 @@ Abaixo está o detalhamento dos campos, tipos e regras de negócio para cada ent
 - `finalizado` (boolean)
 - `img` (string - URL ou caminho da imagem)
 - `descricao` (string)
+- `participacao` (string, opcional - minha participação no projeto)
+- `soft_skills` (string, opcional - soft-skills desenvolvidas)
 - `tecnologias` (Array de strings)
 - `link` (string, opcional - URL do repositório ou deploy)
 
